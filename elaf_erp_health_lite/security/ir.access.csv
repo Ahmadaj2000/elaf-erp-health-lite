@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_health_check_user,elaf.health.check user,elaf.health.check,group_health_user,r,
+access_health_check_manager,elaf.health.check manager,elaf.health.check,group_health_manager,ru,
+access_health_scan_user,elaf.health.scan user,elaf.health.scan,group_health_user,cru,
+access_health_scan_manager,elaf.health.scan manager,elaf.health.scan,group_health_manager,crud,
+access_health_finding_user,elaf.health.finding user,elaf.health.finding,group_health_user,r,
+access_health_usage_user,elaf.health.usage user,elaf.health.usage,group_health_user,r,
+access_health_usage_log_user,elaf.health.usage.log user,elaf.health.usage.log,group_health_user,r,

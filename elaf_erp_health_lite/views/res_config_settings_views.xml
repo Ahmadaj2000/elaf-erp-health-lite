@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.elaf.health</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="95"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="ERP Health Check" string="ERP Health Check" data-key="elaf_erp_health_lite"
+                     groups="elaf_erp_health_lite.group_health_manager">
+                    <field name="elaf_hc_is_pro" invisible="1"/>
+                    <field name="elaf_hc_lite_scope_locked" invisible="1"/>
+                    <div name="elaf_hc_lite_scope_block" attrs="{'invisible': [('elaf_hc_is_pro', '=', True)]}">
+                        <h2>Lite edition</h2>
+                        <div class="row mt16 o_settings_container" name="elaf_hc_lite_scope_container">
+                            <div class="col-12 col-lg-6 o_setting_box" id="elaf_hc_lite_scope">
+                                <div class="o_setting_right_pane">
+                                    <span class="o_form_label">Choose your audited module</span>
+                                    <div class="text-muted">The Lite edition audits one business module. Once chosen (here or by the first completed scan) it cannot be changed in Lite. ERP Health Check Pro audits every module.</div>
+                                    <div class="content-group">
+                                        <div class="mt8"><field name="elaf_hc_lite_scope" attrs="{'readonly': [('elaf_hc_lite_scope_locked', '=', True)]}"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div name="elaf_hc_thresholds">
+                        <h2>Check thresholds</h2>
+                        <div class="row mt16 o_settings_container" name="elaf_hc_thresholds_container">
+                            <div class="col-12 col-lg-6 o_setting_box" id="elaf_hc_stale_quote">
+                                <div class="o_setting_right_pane">
+                                    <span class="o_form_label">Stale quotations</span>
+                                    <div class="text-muted">Quotations older than this number of days are reported.</div>
+                                    <div class="content-group">
+                                        <div class="mt8"><field name="elaf_hc_stale_quote_days"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box" id="elaf_hc_stale_rfq">
+                                <div class="o_setting_right_pane">
+                                    <span class="o_form_label">Stale requests for quotation</span>
+                                    <div class="text-muted">RFQs older than this number of days are reported.</div>
+                                    <div class="content-group">
+                                        <div class="mt8"><field name="elaf_hc_stale_rfq_days"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box" id="elaf_hc_dead_stock">
+                                <div class="o_setting_right_pane">
+                                    <span class="o_form_label">Dead stock</span>
+                                    <div class="text-muted">Products in stock without any completed move during this number of days are reported.</div>
+                                    <div class="content-group">
+                                        <div class="mt8"><field name="elaf_hc_dead_stock_days"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box" id="elaf_hc_overdue">
+                                <div class="o_setting_right_pane">
+                                    <span class="o_form_label">Overdue customer invoices</span>
+                                    <div class="text-muted">Customer invoices overdue by more than this number of days are reported.</div>
+                                    <div class="content-group">
+                                        <div class="mt8"><field name="elaf_hc_overdue_days"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_health_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'elaf_erp_health_lite', 'bin_size': False}</field>
+    </record>
+</odoo>
